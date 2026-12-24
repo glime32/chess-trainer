@@ -16,7 +16,15 @@ Pratique pour revoir tes parties, travailler une ouverture ou vérifier un probl
 2. Appuie sur ton raccourci : la fenêtre s'ouvre sur la position. Rappuyer la cache ou l'affiche (la fenêtre déjà lancée est réutilisée grâce à un socket local, pas de deuxième moteur).
 3. Touches : **R** ou **Ctrl+V** relit le presse-papier, **F** retourne l'échiquier, **Échap** cache, **Q** quitte. Glisser la fenêtre la déplace (marche sous Wayland).
 
-L'échiquier est vu du côté qui a le trait. Réglages en haut de `trainer.py` : temps de calcul (`THINK`, 1,5 s), nombre de lignes (`LINES`), taille et couleurs de l'échiquier.
+### Revoir les positions ratées
+
+1. **A** note la position affichée, une fois l'analyse finie. Elle revient le lendemain.
+2. À l'ouverture, la fenêtre dit combien de positions sont à revoir. **E** en pose une, sans flèche : clique la pièce, puis sa case.
+3. Trouvé : elle revient après 3 jours, puis 7, puis elle est acquise. Raté : elle repart à 1 jour. Un coup presque aussi bon que le meilleur (0,30 pion au plus) compte comme trouvé.
+
+Les positions restent sur ton PC, dans `~/.local/share/chess-trainer/a-revoir.json`.
+
+L'échiquier est vu du côté qui a le trait. Réglages en haut de `trainer.py` : temps de calcul (`THINK`, 1,5 s), nombre de lignes (`LINES`), taille et couleurs de l'échiquier, jours de révision (`DAYS`). Essais, sans écran ni Stockfish : `python3 test_trainer.py`.
 
 ## Installation
 

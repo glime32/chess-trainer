@@ -16,7 +16,15 @@ Handy to review your games, study an opening or check a puzzle without leaving t
 2. Press your shortcut: the window opens on the position. Pressing it again hides or shows it (the running instance is reused through a local socket, no second engine).
 3. Keys: **R** or **Ctrl+V** re-reads the clipboard, **F** flips the board, **Esc** hides, **Q** quits. Drag the window to move it (works on Wayland).
 
-The board is shown from the side to move. Settings at the top of `trainer.py`: thinking time (`THINK`, 1.5 s), number of lines (`LINES`), board size and colors.
+### Review the positions you missed
+
+1. **A** saves the position on screen once the analysis is done. It comes back the next day.
+2. When the window opens, it tells you how many positions are due. **E** shows one without arrows: click the piece, then its square.
+3. Found: it comes back after 3 days, then 7, then it is learned. Missed: back to 1 day. A move almost as good as the best one (within 0.30 pawn) counts as found.
+
+Positions stay on your computer, in `~/.local/share/chess-trainer/a-revoir.json`. The interface is in French.
+
+The board is shown from the side to move. Settings at the top of `trainer.py`: thinking time (`THINK`, 1.5 s), number of lines (`LINES`), board size and colors, review days (`DAYS`). Tests, with no screen or Stockfish: `python3 test_trainer.py`.
 
 ## Install
 

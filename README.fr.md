@@ -12,6 +12,8 @@ Pratique pour revoir tes parties, travailler une ouverture ou vérifier un probl
 
 ## Utilisation
 
+**Télécharger :** [dernière version](https://github.com/glime32/chess-trainer/releases/latest), prêt à servir.
+
 1. Copie une FEN ou un PGN (sur lichess, chess.com, dans un PDF…).
 2. Appuie sur ton raccourci : la fenêtre s'ouvre sur la position. Rappuyer la cache ou l'affiche (la fenêtre déjà lancée est réutilisée grâce à un socket local, pas de deuxième moteur).
 3. Touches : **R** ou **Ctrl+V** relit le presse-papier, **F** retourne l'échiquier, **Échap** cache, **Q** quitte. Glisser la fenêtre la déplace (marche sous Wayland).

@@ -12,6 +12,8 @@ Handy to review your games, study an opening or check a puzzle without leaving t
 
 ## Use
 
+**Download:** [latest release](https://github.com/glime32/chess-trainer/releases/latest), ready to use.
+
 1. Copy a FEN or a PGN (from lichess, chess.com, a PDF…).
 2. Press your shortcut: the window opens on the position. Pressing it again hides or shows it (the running instance is reused through a local socket, no second engine).
 3. Keys: **R** or **Ctrl+V** re-reads the clipboard, **F** flips the board, **Esc** hides, **Q** quits. Drag the window to move it (works on Wayland).

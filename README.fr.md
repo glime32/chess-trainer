@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/banner-chess-trainer.png" alt="chess-trainer" width="100%"></p>
 
-<p align="center"><img src="https://img.shields.io/badge/platform-Linux%20·%20Windows-000000?style=flat-square" alt="platform"> <img src="https://img.shields.io/badge/python-3-3776ab?style=flat-square" alt="python"> <img src="https://img.shields.io/badge/license-MIT-610089?style=flat-square" alt="license"></p>
+<p align="center"><img src="https://img.shields.io/badge/platform-Linux%20·%20KDE%20Plasma-000000?style=flat-square" alt="platform"> <img src="https://img.shields.io/badge/python-3-3776ab?style=flat-square" alt="python"> <img src="https://img.shields.io/badge/license-MIT-610089?style=flat-square" alt="license"></p>
 
 <p align="center"><a href="README.md">🇬🇧 English version</a></p>
 
@@ -30,31 +30,12 @@ L'échiquier est vu du côté qui a le trait. Réglages en haut de `trainer.py` 
 
 ## Installation
 
-### Windows 10 ou 11
-
-Télécharge `chess-trainer-…-windows-x86_64.zip` dans la dernière version, décompresse et lance `chess-trainer.exe` : Python, Qt et Stockfish sont dedans. Pour le raccourci, clic droit sur `chess-trainer.exe` → *Créer un raccourci*, pose-le sur le bureau, puis *Propriétés → Touche de raccourci*.
-
-### Linux
-
-Le plus simple : télécharge `chess-trainer-…-x86_64.AppImage` dans la dernière version, fais `chmod +x` dessus, puis lance-le. Python, Qt et Stockfish sont dedans (il faut la glibc 2.34 : Ubuntu 22.04, Debian 12, Fedora 35 ou plus récent).
-
-Ou depuis le code : installe Stockfish, PyQt6 (avec sa partie SVG) et python-chess depuis ta distribution :
-
 ```bash
-sudo pacman -S --needed stockfish python-pyqt6 qt6-svg python-chess                        # Arch / CachyOS
-sudo apt install stockfish python3-pyqt6 python3-pyqt6.qtsvg python3-chess                 # Debian / Ubuntu
-sudo dnf install stockfish python3-pyqt6 python3-chess                                     # Fedora
-```
-
-Puis récupère le code et installe-le :
-
-```bash
+sudo pacman -S --needed stockfish python-pyqt6 python-chess   # Arch / CachyOS
 git clone https://github.com/glime32/chess-trainer
-cd chess-trainer
-sudo make install
 ```
 
-Associe `chess-trainer` à un raccourci clavier (KDE : *Configuration du système → Raccourcis → Ajouter → Commande*). Wayland ne laisse pas une fenêtre se mettre elle-même au premier plan : si elle est recouverte, active *Toujours au-dessus* pour elle dans ton gestionnaire de fenêtres.
+Ensuite, associe `python3 /chemin/vers/chess-trainer/trainer.py` à un raccourci (KDE : *Configuration du système → Raccourcis → Ajouter → Commande*).
 
 > [!IMPORTANT]
 > Pour l'analyse et l'entraînement seulement. Utiliser un moteur pendant une partie en cours, c'est de la triche, et les sites d'échecs bannissent les comptes pour ça.

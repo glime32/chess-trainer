@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/banner-chess-trainer.png" alt="chess-trainer" width="100%"></p>
 
-<p align="center"><img src="https://img.shields.io/badge/platform-Linux%20·%20Windows-000000?style=flat-square" alt="platform"> <img src="https://img.shields.io/badge/python-3-3776ab?style=flat-square" alt="python"> <img src="https://img.shields.io/badge/license-MIT-610089?style=flat-square" alt="license"></p>
+<p align="center"><img src="https://img.shields.io/badge/platform-Linux%20·%20KDE%20Plasma-000000?style=flat-square" alt="platform"> <img src="https://img.shields.io/badge/python-3-3776ab?style=flat-square" alt="python"> <img src="https://img.shields.io/badge/license-MIT-610089?style=flat-square" alt="license"></p>
 
 <p align="center"><a href="README.fr.md">🇫🇷 Version française</a></p>
 
@@ -30,31 +30,12 @@ The board is shown from the side to move. Settings at the top of `trainer.py`: t
 
 ## Install
 
-### Windows 10 or 11
-
-Download `chess-trainer-…-windows-x86_64.zip` from the latest release, unzip it and run `chess-trainer.exe`: Python, Qt and Stockfish are inside. For the shortcut, right-click `chess-trainer.exe` → *Create shortcut*, put it on the desktop, then set *Properties → Shortcut key*.
-
-### Linux
-
-Easiest: download `chess-trainer-…-x86_64.AppImage` from the latest release, run `chmod +x` on it, then start it. Python, Qt and Stockfish are inside (needs glibc 2.34: Ubuntu 22.04, Debian 12, Fedora 35 or newer).
-
-From source instead: install Stockfish, PyQt6 (with its SVG part) and python-chess from your distribution:
-
 ```bash
-sudo pacman -S --needed stockfish python-pyqt6 qt6-svg python-chess                        # Arch / CachyOS
-sudo apt install stockfish python3-pyqt6 python3-pyqt6.qtsvg python3-chess                 # Debian / Ubuntu
-sudo dnf install stockfish python3-pyqt6 python3-chess                                     # Fedora
-```
-
-Then get the code and install it:
-
-```bash
+sudo pacman -S --needed stockfish python-pyqt6 python-chess   # Arch / CachyOS
 git clone https://github.com/glime32/chess-trainer
-cd chess-trainer
-sudo make install
 ```
 
-Bind `chess-trainer` to a keyboard shortcut (KDE: *System Settings → Shortcuts → Add New → Command*). Wayland does not let a window keep itself on top: if it gets covered, turn on *Keep above others* for it in your window manager.
+Then bind `python3 /path/to/chess-trainer/trainer.py` to a shortcut (KDE: *System Settings → Shortcuts → Add New → Command*).
 
 > [!IMPORTANT]
 > For analysis and training only. Using an engine during a live game is cheating, and chess sites ban accounts for it.

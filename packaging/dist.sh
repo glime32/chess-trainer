@@ -12,8 +12,10 @@ export SOURCE_DATE_EPOCH=0
 rm -rf dist
 mkdir -p dist/src/chess-trainer-"$v" dist/win/runtime/Lib/site-packages dist/win/stockfish
 
-cp -r LICENSE Makefile README.md README.fr.md requirements.txt trainer.py test_trainer.py packaging dist/src/chess-trainer-"$v"/
-rm -rf dist/src/chess-trainer-"$v"/packaging/__pycache__
+cp LICENSE Makefile README.md README.fr.md requirements.txt trainer.py test_trainer.py dist/src/chess-trainer-"$v"/
+# only what "make install" needs: the recipes carry this archive's checksum
+mkdir dist/src/chess-trainer-"$v"/packaging
+cp packaging/chess-trainer.desktop packaging/chess-trainer.png dist/src/chess-trainer-"$v"/packaging/
 tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@0 --mode=u=rwX,go=rX -C dist/src -cf - chess-trainer-"$v" | gzip -9n > dist/chess-trainer-"$v".tar.gz
 
 python3 -I - "$DL" dist "$v" <<'PY'
@@ -30,7 +32,7 @@ def one(pattern):
 
 
 zipfile.ZipFile(one("python-*-embed-amd64.zip")).extractall(win / "runtime")
-for w in ("pyqt6-*.whl", "pyqt6_qt6-*.whl", "pyqt6_sip-*.whl"):
+for w in ("pyqt6-*win_amd64.whl", "pyqt6_qt6-*win_amd64.whl", "pyqt6_sip-*win_amd64.whl"):
     zipfile.ZipFile(one(w)).extractall(site)
 (pth,) = (win / "runtime").glob("python*._pth")
 pth.write_text(pth.read_text() + "Lib\\site-packages\n")

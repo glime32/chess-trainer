@@ -8,7 +8,7 @@ url='https://github.com/glime32/chess-trainer'
 license=('MIT')
 depends=('python' 'python-pyqt6' 'qt6-svg' 'python-chess' 'stockfish')
 source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('@SHA256@')
+sha256sums=('94e55a22524e5c41220b7433d6155ff192f99931bf2df3a22a6e4a32131e4d44')
 
 check() {
   cd "$pkgname-$pkgver"

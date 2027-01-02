@@ -9,6 +9,6 @@ ArchiveBinariesDependOnPath: true
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/glime32/chess-trainer/releases/download/v1.1.0/chess-trainer-1.1.0-windows-x86_64.zip
-    InstallerSha256: "@WIN_SHA256@"
+    InstallerSha256: "64e75a8fa953583ea1b14e593fb5263e7c5db6ad6da3564e4292a350c0b1ea8e"
 ManifestType: installer
 ManifestVersion: 1.10.0

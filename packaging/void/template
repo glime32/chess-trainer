@@ -10,7 +10,7 @@ maintainer="glime32 <205535516+glime32@users.noreply.github.com>"
 license="MIT"
 homepage="https://github.com/glime32/chess-trainer"
 distfiles="${homepage}/releases/download/v${version}/${pkgname}-${version}.tar.gz"
-checksum=@SHA256@
+checksum=94e55a22524e5c41220b7433d6155ff192f99931bf2df3a22a6e4a32131e4d44
 
 do_install() {
 	make install PREFIX=/usr DESTDIR="${DESTDIR}"

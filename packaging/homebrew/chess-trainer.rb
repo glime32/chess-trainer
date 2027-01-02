@@ -2,7 +2,7 @@ class ChessTrainer < Formula
   desc "Window that shows the best Stockfish moves for the position you copied"
   homepage "https://github.com/glime32/chess-trainer"
   url "https://github.com/glime32/chess-trainer/releases/download/v1.1.0/chess-trainer-1.1.0.tar.gz"
-  sha256 "@SHA256@"
+  sha256 "94e55a22524e5c41220b7433d6155ff192f99931bf2df3a22a6e4a32131e4d44"
   license "MIT"
 
   depends_on "pyqt"
@@ -10,8 +10,8 @@ class ChessTrainer < Formula
   depends_on "stockfish"
 
   resource "chess" do
-    url "@CHESS_URL@"
-    sha256 "@CHESS_SHA256@"
+    url "https://files.pythonhosted.org/packages/68/a9/5d6e9425b53f309629e19e88eed5ad8ec2eb640718ba21e17611f79ecb8f/chess-2.1.0.tar.gz"
+    sha256 "6ab7bbe593fd7a7462b51d2e929f40bc166727204875b3fcd02cbb4d7cd0e8ea"
   end
 
   def install

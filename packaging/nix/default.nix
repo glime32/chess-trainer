@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "https://github.com/glime32/chess-trainer/releases/download/v${version}/chess-trainer-${version}.tar.gz";
-    sha256 = "@SHA256@";
+    sha256 = "94e55a22524e5c41220b7433d6155ff192f99931bf2df3a22a6e4a32131e4d44";
   };
 
   nativeBuildInputs = [ qt6.wrapQtAppsHook makeWrapper ];

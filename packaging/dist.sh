@@ -62,7 +62,7 @@ PY
 
 "$ZIG" rc /:no-preprocess packaging/windows/chess-trainer.rc dist/chess-trainer.res 2>/dev/null ||
     (cd packaging/windows && "$ZIG" rc chess-trainer.rc ../../dist/chess-trainer.res)
-"$ZIG" cc -target x86_64-windows-gnu -mcpu=x86_64 -municode -mwindows -Os -s -o dist/win/chess-trainer.exe \
+"$ZIG" cc -target x86_64-windows-gnu -mcpu=x86_64 -municode -Wl,--subsystem,windows -Os -s -o dist/win/chess-trainer.exe \
     packaging/windows/launcher.c dist/chess-trainer.res -luser32
 rm -f dist/win/chess-trainer.pdb dist/chess-trainer.res
 cp LICENSE README.md README.fr.md trainer.py dist/win/

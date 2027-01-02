@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # Overlay d'entraînement Stockfish — lit une FEN ou un PGN copié (presse-papier)
-# Lancer 1x = ouvre, relancer = cache/affiche (à lier à un raccourci KDE)
-import sys, io, os, re, json, shutil
+# Lancer 1x = ouvre, relancer = cache/affiche (à lier à un raccourci clavier)
+import sys, io, os, re, json, shutil, subprocess
 from datetime import date, timedelta
 from pathlib import Path
 import chess, chess.pgn, chess.svg, chess.engine
 from PyQt6.QtCore import Qt, QThread, pyqtSignal, QTimer, QByteArray
-from PyQt6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel
+from PyQt6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel, QMessageBox
 from PyQt6.QtSvgWidgets import QSvgWidget
 from PyQt6.QtNetwork import QLocalServer, QLocalSocket
 try:
@@ -15,6 +15,8 @@ except ImportError:                                   # python-chess 2
     from chess.pgn import Arrow
 
 NAME = "chess-trainer"
+VERSION = "1.1.0"
+WINDOWS = sys.platform == "win32"
 THINK = 1.5          # secondes de calcul
 LINES = 3            # nb de meilleurs coups
 SIZE = 380           # taille échiquier px
@@ -23,7 +25,19 @@ BOARD_COLORS = {"square light": "#c9b6d9", "square dark": "#610089",
                 "square light lastmove": "#e6d36a", "square dark lastmove": "#b39b2c"}
 DAYS = [1, 3, 7]     # une position ratée revient après 1, 3 puis 7 jours
 EQUAL = 30           # centipions : un coup aussi bon que le meilleur est accepté
-SAVE = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / NAME / "a-revoir.json"
+DATA = os.environ.get("XDG_DATA_HOME") or (WINDOWS and os.environ.get("LOCALAPPDATA")) or Path.home() / ".local/share"
+SAVE = Path(DATA) / NAME / "a-revoir.json"
+
+
+def find_engine():
+    """STOCKFISH, puis le moteur livré à côté (Windows), puis le PATH."""
+    here = Path(__file__).resolve().parent
+    name = "stockfish.exe" if WINDOWS else "stockfish"
+    for p in (os.environ.get("STOCKFISH"), here / "stockfish" / name, shutil.which("stockfish"),
+              "/usr/games/stockfish"):                # Debian, Ubuntu
+        if p and os.path.isfile(p):
+            return str(p)
+    return None
 
 
 def parse(text):
@@ -55,13 +69,13 @@ def fmt(score):
 
 
 def load():
-    return json.loads(SAVE.read_text()) if SAVE.exists() else {}
+    return json.loads(SAVE.read_text(encoding="utf-8")) if SAVE.exists() else {}
 
 
 def save(todo):
     SAVE.parent.mkdir(parents=True, exist_ok=True)
     tmp = SAVE.with_suffix(".tmp")
-    tmp.write_text(json.dumps(todo, indent=1, ensure_ascii=False))
+    tmp.write_text(json.dumps(todo, indent=1, ensure_ascii=False), encoding="utf-8")
     tmp.replace(SAVE)
 
 
@@ -91,7 +105,9 @@ class Worker(QThread):
 
     def run(self):
         if self.engine is None:
-            self.engine = chess.engine.SimpleEngine.popen_uci(self.path)
+            # sans ça, Windows ouvre une console noire pour le moteur
+            extra = {"creationflags": subprocess.CREATE_NO_WINDOW} if WINDOWS else {}
+            self.engine = chess.engine.SimpleEngine.popen_uci(self.path, **extra)
         b = self.board
         infos = self.engine.analyse(b, chess.engine.Limit(time=THINK), multipv=LINES)
         self.done.emit(b, infos)
@@ -297,7 +313,11 @@ class Overlay(QWidget):
 
 
 def main():
+    if "--version" in sys.argv:
+        print(NAME, VERSION)
+        return
     app = QApplication(sys.argv)
+    app.setDesktopFileName(NAME)
 
     # déjà lancé ? -> toggle et sortir
     s = QLocalSocket()
@@ -306,9 +326,11 @@ def main():
         s.disconnectFromServer()
         return
 
-    path = shutil.which("stockfish")
+    path = find_engine()
     if not path:
-        sys.exit("stockfish introuvable : sudo pacman -S stockfish")
+        msg = "Stockfish introuvable : installe le paquet stockfish."
+        QMessageBox.critical(None, NAME, msg)
+        sys.exit(msg)
 
     QLocalServer.removeServer(NAME)
     srv = QLocalServer()

@@ -1,0 +1,14 @@
+PackageIdentifier: glime32.chess-trainer
+PackageVersion: 1.1.0
+PackageLocale: en-US
+Publisher: glime32
+PackageName: chess-trainer
+PackageUrl: https://github.com/glime32/chess-trainer
+License: MIT
+LicenseUrl: https://github.com/glime32/chess-trainer/blob/main/LICENSE
+ShortDescription: Window that shows the best Stockfish moves for the position you copied
+Tags:
+  - chess
+  - stockfish
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

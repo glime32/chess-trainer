@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Chess Trainer
+GenericName=Chess analysis window
+GenericName[fr]=Fenêtre d'analyse d'échecs
+Comment=Stockfish on the position you copied
+Comment[fr]=Stockfish sur la position copiée
+Exec=chess-trainer
+Icon=chess-trainer
+Terminal=false
+Categories=Game;BoardGame;
+Keywords=chess;stockfish;FEN;PGN;

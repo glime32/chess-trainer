@@ -1,0 +1,21 @@
+# Maintainer: glime32 <205535516+glime32@users.noreply.github.com>
+pkgname=chess-trainer
+pkgver=1.1.0
+pkgrel=1
+pkgdesc='A small window that shows the best Stockfish moves for the position you copied'
+arch=('any')
+url='https://github.com/glime32/chess-trainer'
+license=('MIT')
+depends=('python' 'python-pyqt6' 'qt6-svg' 'python-chess' 'stockfish')
+source=("$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('@SHA256@')
+
+check() {
+  cd "$pkgname-$pkgver"
+  make check
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make install PREFIX=/usr DESTDIR="$pkgdir"
+}

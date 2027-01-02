@@ -1,0 +1,31 @@
+name: chess-trainer
+base: core24
+version: "1.1.0"
+summary: Best Stockfish moves for the position you copied
+description: |
+  Copy a chess position (FEN or PGN): a small window shows the three best
+  Stockfish moves as arrows. Missed positions come back for review.
+  For analysis and training only: using it during a live game is cheating.
+grade: stable
+confinement: strict
+license: MIT
+source-code: https://github.com/glime32/chess-trainer
+
+apps:
+  chess-trainer:
+    command: bin/python3 $SNAP/share/chess-trainer/trainer.py
+    desktop: share/applications/chess-trainer.desktop
+    plugs: [home, desktop, desktop-legacy, wayland, x11, opengl]
+    environment:
+      STOCKFISH: $SNAP/usr/games/stockfish
+
+parts:
+  chess-trainer:
+    plugin: python
+    source: https://github.com/glime32/chess-trainer.git
+    source-tag: v1.1.0
+    python-packages: [PyQt6, chess]
+    stage-packages: [stockfish, libxkbcommon-x11-0, libxcb-cursor0, libegl1, libfontconfig1, libdbus-1-3]
+    override-build: |
+      craftctl default
+      make install PREFIX=/ DESTDIR=$CRAFT_PART_INSTALL

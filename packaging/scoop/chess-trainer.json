@@ -1,0 +1,14 @@
+{
+    "version": "1.1.0",
+    "description": "Window that shows the best Stockfish moves for the position you copied",
+    "homepage": "https://github.com/glime32/chess-trainer",
+    "license": "MIT",
+    "url": "https://github.com/glime32/chess-trainer/releases/download/v1.1.0/chess-trainer-1.1.0-windows-x86_64.zip",
+    "hash": "@WIN_SHA256@",
+    "bin": "chess-trainer.exe",
+    "shortcuts": [["chess-trainer.exe", "Chess Trainer"]],
+    "checkver": "github",
+    "autoupdate": {
+        "url": "https://github.com/glime32/chess-trainer/releases/download/v$version/chess-trainer-$version-windows-x86_64.zip"
+    }
+}

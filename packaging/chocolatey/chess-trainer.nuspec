@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>chess-trainer</id>
+    <version>1.1.0</version>
+    <title>chess-trainer</title>
+    <authors>glime32</authors>
+    <owners>glime32</owners>
+    <projectUrl>https://github.com/glime32/chess-trainer</projectUrl>
+    <projectSourceUrl>https://github.com/glime32/chess-trainer</projectSourceUrl>
+    <licenseUrl>https://github.com/glime32/chess-trainer/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <summary>Best Stockfish moves for the position you copied</summary>
+    <description>Copy a chess position (FEN or PGN): a small window shows the three best Stockfish moves as arrows. For analysis and training only.</description>
+    <tags>chess stockfish training</tags>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
